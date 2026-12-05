@@ -102,5 +102,6 @@ minimumReleaseAgeExclude:
   - '@myrmidon/cadmus-ui-diff@0.0.1'
   - '@myrmidon/cadmus-ui-history@0.0.1'
   - '@myrmidon/cadmus-text-segment@0.0.3'
+  - '@myrmidon/cadmus-profile-view@20.0.0'
 overrides:
   '@rollup/rollup-win32-arm64-msvc': '4.68.3'
