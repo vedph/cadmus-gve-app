@@ -26,6 +26,7 @@ import {
   FeatureMap,
   FeaturePropMap,
   FeatureSetPolicy,
+  FeatureValueSvgMap,
   LabeledId,
   Snapshot,
   SnapshotEditorComponent,
@@ -45,6 +46,11 @@ import {
 import { renderOperationSummary } from '../render-op-summary';
 
 /**
+ * The name of the feature whose values are the IDs of rendition hints.
+ */
+const HINTS_FEATURE_NAME = 'r_hints';
+
+/**
  * The editable shape behind the snapshot part form.
  */
 interface GveSnapshotPartControls {
@@ -61,7 +67,11 @@ function toDraft(part?: GveSnapshotPart | null): GveSnapshotPartControls {
 
 /**
  * GVE snapshot part editor component.
- * Thesauri: snapshot-feat-names, snapshot-feat-values.
+ * Thesauri: snapshot-feat-names, snapshot-feat-values, snapshot-source-ids,
+ * snapshot-source-types.
+ * Settings: the rendition settings, under the part type ID (plus `_` and the
+ * role ID, if any), whose hints also provide the SVG previews of the values of
+ * feature r_hints in the feature editors; and gveFeatureProperties.
  */
 @Component({
   selector: 'cadmus-gve-snapshot-part',
@@ -127,6 +137,26 @@ export class GveSnapshotPartComponent
   );
 
   /**
+   * The SVG codes of the values of feature r_hints, keyed by `r_hints:` plus
+   * the hint ID. They come from the hints in the rendition settings, so that
+   * the previews in the feature editors always match the rendered hints.
+   */
+  public readonly featValueSvgs = computed<FeatureValueSvgMap | undefined>(
+    () => {
+      const svgs: FeatureValueSvgMap = {};
+      // settings come from the backend: hints or their code might be missing
+      for (const [id, hint] of Object.entries(
+        this.renditionSettings().hints ?? {},
+      )) {
+        if (hint?.svg) {
+          svgs[`${HINTS_FEATURE_NAME}:${id}`] = hint.svg;
+        }
+      }
+      return Object.keys(svgs).length ? svgs : undefined;
+    },
+  );
+
+  /**
    * The operation feature definitions built from thesauri and settings.
    */
   public readonly featDefs = computed<FeatureDefinitions | undefined>(() => {
@@ -134,10 +164,15 @@ export class GveSnapshotPartComponent
     const values = this.featValueEntries();
     const props = this.featProps();
     const defs = this.mapEntriesToFeatDefs(names, values);
-    if (!props) {
+    const valueSvgs = this.featValueSvgs();
+    if (!props && !valueSvgs) {
       return defs;
     }
-    return { ...(defs || {}), props };
+    return {
+      ...defs,
+      ...(props && { props }),
+      ...(valueSvgs && { valueSvgs }),
+    };
   });
 
   public readonly sourceIds = computed<LabeledId[] | undefined>(() => {

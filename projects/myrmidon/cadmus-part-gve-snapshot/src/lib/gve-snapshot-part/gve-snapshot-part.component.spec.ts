@@ -440,6 +440,58 @@ describe('GveSnapshotPartComponent', () => {
       });
     });
 
+    it('should add the SVGs of hints from rendition settings', async () => {
+      await setup({
+        data: data({
+          'snapshot-feat-names': thesaurus('snapshot-feat-names', [
+            ['r_hints', 'hints'],
+          ]),
+        }),
+        settings: {
+          [GVE_SNAPSHOT_PART_TYPEID]: of({
+            hints: {
+              box: { svg: '<g id="box"/>', position: 'o' },
+              empty: { svg: '' },
+              missing: {},
+              'i-dot': { svg: '<g id="dot"/>' },
+            },
+          }),
+          gveFeatureProperties: of({ log: { setPolicy: 'single' } }),
+        },
+      });
+      expect(json('feature definitions')).toEqual({
+        names: [{ id: 'r_hints', label: 'hints' }],
+        props: { log: { setPolicy: FeatureSetPolicy.single } },
+        valueSvgs: {
+          'r_hints:box': '<g id="box"/>',
+          'r_hints:i-dot': '<g id="dot"/>',
+        },
+      });
+    });
+
+    it('should use the hints of role-specific settings', async () => {
+      const value = createPart('draft');
+      await setup({
+        data: { value, thesauri: {} },
+        settings: {
+          [GVE_SNAPSHOT_PART_TYPEID]: of({ hints: { a: { svg: '<g/>' } } }),
+          [GVE_SNAPSHOT_PART_TYPEID + '_draft']: of({
+            hints: { b: { svg: '<g/>' } },
+          }),
+        },
+      });
+      expect(json('feature definitions')).toEqual({
+        valueSvgs: { 'r_hints:b': '<g/>' },
+      });
+    });
+
+    it('should have no SVGs when settings have no hints', async () => {
+      await setup({
+        settings: { [GVE_SNAPSHOT_PART_TYPEID]: of({ fontSize: 24 }) },
+      });
+      expect(json('feature definitions')).toBe('none');
+    });
+
     it('should ignore empty feature properties', async () => {
       await setup({ settings: { gveFeatureProperties: of({}) } });
       expect(json('feature definitions')).toBe('none');

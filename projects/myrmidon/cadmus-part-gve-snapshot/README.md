@@ -2,6 +2,10 @@
 
 This library was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.0.0.
 
+## Hints Preview
+
+When editing the value of feature `r_hints`, the snapshot editor shows the SVG of each hint. The SVG codes are got from the `hints` in the backend settings for this part (`it.vedph.gve.snapshot`, or `it.vedph.gve.snapshot_ROLE` for a part with a role), the same used for rendition: so there is nothing else to configure when adding or changing a hint there. The list of hints to pick from is in thesaurus `snapshot-feat-values`, under entries with ID `r_hints:HINTID`.
+
 ## Code scaffolding
 
 Run `ng generate component component-name --project cadmus-part-gve-snapshot` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module --project cadmus-part-gve-snapshot`.

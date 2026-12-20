@@ -1,5 +1,11 @@
 # History
 
+## 7.3.0
+
+- 2026-12-20:
+  - 🆕 snapshot part editor: feature editors show a preview of the SVG of the hints in `r_hints`, got from the hints in the rendition settings. This requires `@myrmidon/gve-core` 8.1.0.
+  - updated Angular and packages.
+
 ## 7.2.2
 
 - 2026-12-05:
