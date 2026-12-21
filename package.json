@@ -1,6 +1,6 @@
 {
   "name": "cadmus-gve-app",
-  "version": "7.3.0",
+  "version": "7.4.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -79,7 +79,7 @@
     "@myrmidon/cadmus-text-ed": "^11.0.5",
     "@myrmidon/cadmus-text-ed-md": "^12.0.5",
     "@myrmidon/cadmus-text-ed-txt": "^11.0.4",
-    "@myrmidon/cadmus-text-segment": "^0.0.3",
+    "@myrmidon/cadmus-text-segment": "^0.0.5",
     "@myrmidon/cadmus-thesaurus-editor": "^20.0.1",
     "@myrmidon/cadmus-thesaurus-list": "^20.0.1",
     "@myrmidon/cadmus-thesaurus-ui": "^20.0.1",
@@ -89,8 +89,8 @@
     "@myrmidon/cadmus-ui-note-set": "^12.0.5",
     "@myrmidon/cadmus-ui-object-view": "^1.0.4",
     "@myrmidon/cadmus-ui-thestaxo": "^0.0.2",
-    "@myrmidon/gve-core": "^8.1.0",
-    "@myrmidon/gve-snapshot-rendition": "^2.0.11",
+    "@myrmidon/gve-core": "^8.2.0",
+    "@myrmidon/gve-snapshot-rendition": "^2.1.0",
     "@myrmidon/ngx-mat-tools": "^3.0.1",
     "@myrmidon/ngx-tools": "^3.0.2",
     "@myrmidon/ngx-viz": "^1.0.1",
@@ -123,6 +123,6 @@
     "zone.js": "0.16.4"
   },
   "optionalDependencies": {
-    "@rollup/rollup-win32-arm64-msvc": "^5.1.0"
+    "@rollup/rollup-win32-arm64-msvc": "^5.2.0"
   }
 }
