@@ -61,7 +61,13 @@ export const appConfig: ApplicationConfig = {
     provideNativeDateAdapter(),
     {
       provide: NGX_MONACO_LOADER_PROVIDER,
-      useFactory: () => new DefaultMonacoLoader({ paths: { vs: '/vs' } }),
+      // resolve Monaco's vs folder against <base href>, so that it works
+      // both at the root (base href "/" => "/vs", the default) and when
+      // hosted in a subfolder (e.g. base href "/gve-app/" => "/gve-app/vs")
+      useFactory: () =>
+        new DefaultMonacoLoader({
+          paths: { vs: new URL('vs', document.baseURI).pathname },
+        }),
     },
     importProvidersFrom(
       NgxEchartsModule.forRoot({
