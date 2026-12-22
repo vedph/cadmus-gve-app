@@ -6,7 +6,7 @@ allowBuilds:
   msgpackr-extract: true
 minimumReleaseAgeExclude:
   - '@myrmidon/cadmus-part-general-ui@16.1.7 || 18.0.1 || 20.0.2'
-  - '@myrmidon/gve-snapshot-rendition@2.0.3 || 2.0.4 || 2.0.5 || 2.0.6 || 2.0.10 || 2.0.11 || 2.1.0'
+  - '@myrmidon/gve-snapshot-rendition@2.0.3 || 2.0.4 || 2.0.5 || 2.0.6 || 2.0.10 || 2.0.11 || 2.1.0 || 2.1.1'
   - '@myrmidon/paged-data-browsers@5.2.3'
   - '@angular-devkit/architect@0.2102.12 || 0.2102.13 || 0.2200.4'
   - '@angular-devkit/core@21.2.12 || 21.2.13 || 22.0.4'
@@ -78,7 +78,7 @@ minimumReleaseAgeExclude:
   - '@vitest/spy@5.0.2'
   - vitest@5.0.2
   - '@testing-library/user-event@14.6.9'
-  - marked@18.2.0 || 18.3.0
+  - marked@18.2.0 || 18.3.0 || 18.4.4
   - '@myrmidon/auth-jwt-admin@10.1.0'
   - '@myrmidon/auth-jwt-login@10.1.0'
   - '@myrmidon/cadmus-api@20.1.0'
