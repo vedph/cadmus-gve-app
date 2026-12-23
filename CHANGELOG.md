@@ -1,7 +1,8 @@
 # History
 
-## Unreleased
+## 7.4.1
 
+- 2026-12-23: updated packages.
 - 2026-12-22: the snapshot part editor opens on the simple editor (`initialEditor="simple"`), the one introduced first by the user guide. Peer dependencies raised to `@myrmidon/gve-core` `^8.2.0` (which has `initialEditor` and the simple editor) and `@myrmidon/gve-snapshot-rendition` `^2.1.0` (light and dark themes).
 
 ## 7.4.0
